@@ -1,0 +1,23 @@
+You are given an integer n. We reorder the digits in any order (including the original order) such that the leading digit is not zero.
+
+Return true if and only if we can do this so that the resulting number is a power of two.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+solution:
+class Solution {
+public:
+    string sortDigits(int num) {
+        string s = to_string(num);
+        sort(s.begin(), s.end());
+        return s;
+    }
+    bool reorderedPowerOf2(int n) {
+        string target = sortDigits(n);
+
+        for (int i = 0; i < 31; i++) { // 2^30 is the largest under 1e9
+            if (sortDigits(1 << i) == target) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
